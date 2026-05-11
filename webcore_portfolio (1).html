@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--black:#0d0d0d;--white:#f5f2ee;--accent:#e8501a;--accent2:#1a3de8;
+--gray:#888;--light:#f0ede8;
+}
+body{background:var(--black);color:var(--white);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+h1,h2,h3,h4,.nav-logo{font-family:'Syne',sans-serif}
+
+nav{display:flex;justify-content:space-between;align-items:center;padding:1.2rem 3rem;border-bottom:1px solid #1f1f1f;position:sticky;top:0;background:var(--black);z-index:100}
+.nav-logo{display:flex;align-items:center;gap:0.75rem}
+.nav-logo svg{height:38px;width:auto}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{color:var(--gray);text-decoration:none;font-size:0.85rem;transition:color 0.2s}
+.nav-links a:hover{color:var(--white)}
+.nav-cta{background:var(--accent);color:#fff;padding:0.6rem 1.4rem;border:none;border-radius:2rem;font-family:'DM Sans',sans-serif;font-size:0.85rem;cursor:pointer;transition:opacity 0.2s}
+.nav-cta:hover{opacity:0.85}
+
+.hero{padding:6rem 3rem 5rem;position:relative;overflow:hidden}
+.hero-tag{display:inline-block;border:1px solid #333;color:var(--gray);font-size:0.75rem;padding:0.4rem 1rem;border-radius:2rem;margin-bottom:2rem;letter-spacing:0.05em;text-transform:uppercase}
+.hero h1{font-size:clamp(2.8rem,6vw,5.5rem);font-weight:800;line-height:1.0;letter-spacing:-0.03em;max-width:800px;margin-bottom:2rem}
+.hero h1 .highlight{color:var(--accent);font-style:italic}
+.hero-sub{font-size:1.05rem;color:var(--gray);max-width:520px;line-height:1.7;margin-bottom:3rem}
+.hero-actions{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.btn-primary{background:var(--accent);color:#fff;padding:0.9rem 2rem;border:none;border-radius:2rem;font-family:'DM Sans',sans-serif;font-size:0.95rem;font-weight:500;cursor:pointer;transition:transform 0.2s,opacity 0.2s}
+.btn-primary:hover{opacity:0.9;transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--white);padding:0.9rem 2rem;border:1px solid #333;border-radius:2rem;font-family:'DM Sans',sans-serif;font-size:0.95rem;cursor:pointer;transition:border-color 0.2s}
+.btn-ghost:hover{border-color:#666}
+.hero-stats{display:flex;gap:3rem;margin-top:4rem;padding-top:3rem;border-top:1px solid #1f1f1f}
+.stat-num{font-family:'Syne',sans-serif;font-size:2.2rem;font-weight:800}
+.stat-num span{color:var(--accent)}
+.stat-label{color:var(--gray);font-size:0.8rem;margin-top:0.2rem}
+.hero-deco{position:absolute;right:-100px;top:50%;transform:translateY(-50%);width:500px;height:500px;border-radius:50%;border:1px solid #1a1a1a;pointer-events:none}
+.hero-deco::before{content:'';position:absolute;inset:60px;border-radius:50%;border:1px solid #1a1a1a}
+.hero-deco::after{content:'';position:absolute;inset:120px;border-radius:50%;border:1px solid #252525;background:#111}
+
+.section{padding:5rem 3rem}
+.section-tag{font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--accent);margin-bottom:1rem;font-family:'Syne',sans-serif;font-weight:600}
+.section-title{font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:800;letter-spacing:-0.03em;line-height:1.1;margin-bottom:1.5rem}
+.section-title .muted{color:#444}
+
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1px;background:#1f1f1f;border:1px solid #1f1f1f;border-radius:1rem;overflow:hidden;margin-top:3rem}
+.service-card{background:var(--black);padding:2rem;transition:background 0.2s;cursor:default}
+.service-card:hover{background:#111}
+.service-icon{width:44px;height:44px;border-radius:0.75rem;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:1.5rem}
+.service-card h3{font-size:1.05rem;font-weight:700;margin-bottom:0.75rem;letter-spacing:-0.01em}
+.service-card p{font-size:0.85rem;color:var(--gray);line-height:1.7}
+.service-price{display:inline-block;margin-top:1rem;font-size:0.8rem;color:var(--accent);font-family:'Syne',sans-serif;font-weight:600}
+
+.portfolio-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem;margin-top:3rem}
+.portfolio-card{border-radius:1rem;overflow:hidden;border:1px solid #1f1f1f;background:#0f0f0f;transition:transform 0.2s,border-color 0.2s;cursor:pointer}
+.portfolio-card:hover{transform:translateY(-4px);border-color:#333}
+.portfolio-mockup{height:200px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.mock-restaurant{background:linear-gradient(135deg,#1a0a05,#3d1a08)}
+.mock-plumber{background:linear-gradient(135deg,#050d1a,#0a2340)}
+.mock-coiffeur{background:linear-gradient(135deg,#1a0d1a,#3d1535)}
+.mock-screen{width:160px;height:120px;background:#111;border-radius:0.5rem;border:1px solid #333;padding:0.7rem;display:flex;flex-direction:column;gap:6px;box-shadow:0 20px 40px rgba(0,0,0,0.5)}
+.mock-bar{height:6px;border-radius:3px;background:#333}
+.mock-bar.accent{background:var(--accent);width:60%}
+.mock-bar.accent2{background:var(--accent2);width:70%}
+.mock-bar.accent3{background:#9b1ae8;width:65%}
+.mock-bar.sm{width:80%}
+.mock-bar.xs{width:40%}
+.mock-img{height:40px;background:#222;border-radius:4px;margin-bottom:4px}
+.portfolio-info{padding:1.25rem}
+.portfolio-tag{font-size:0.7rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--accent);font-family:'Syne',sans-serif;font-weight:600;margin-bottom:0.5rem}
+.portfolio-card h3{font-size:1rem;font-weight:700;margin-bottom:0.4rem}
+.portfolio-card p{font-size:0.8rem;color:var(--gray)}
+
+.pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem;margin-top:3rem}
+.pricing-card{border:1px solid #1f1f1f;border-radius:1rem;padding:2rem;position:relative;transition:border-color 0.2s}
+.pricing-card:hover{border-color:#333}
+.pricing-card.featured{border-color:var(--accent);background:#0f0a07}
+.pricing-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--accent);color:#fff;font-size:0.7rem;font-family:'Syne',sans-serif;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;padding:0.3rem 1rem;border-radius:2rem;white-space:nowrap}
+.pricing-name{font-size:0.8rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--gray);font-family:'Syne',sans-serif;font-weight:600;margin-bottom:1rem}
+.pricing-price{font-family:'Syne',sans-serif;font-size:2.5rem;font-weight:800;letter-spacing:-0.03em}
+.pricing-price sup{font-size:1.2rem;vertical-align:super;margin-right:2px}
+.pricing-price sub{font-size:0.9rem;color:var(--gray);font-weight:400}
+.pricing-desc{font-size:0.82rem;color:var(--gray);margin:1rem 0 1.5rem;line-height:1.6}
+.pricing-features{list-style:none;display:flex;flex-direction:column;gap:0.6rem}
+.pricing-features li{font-size:0.82rem;color:#ccc;display:flex;align-items:center;gap:0.6rem}
+.pricing-features li::before{content:'✓';color:var(--accent);font-weight:700;font-size:0.9rem}
+
+.process-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:2rem;margin-top:3rem}
+.process-step{position:relative;padding-left:1rem}
+.step-num{font-family:'Syne',sans-serif;font-size:3.5rem;font-weight:800;color:#1a1a1a;line-height:1;margin-bottom:0.5rem}
+.process-step h3{font-size:1rem;font-weight:700;margin-bottom:0.5rem}
+.process-step p{font-size:0.83rem;color:var(--gray);line-height:1.7}
+
+.testimonial-band{background:#0a0a0a;border-top:1px solid #1f1f1f;border-bottom:1px solid #1f1f1f;padding:3rem;margin:0}
+.testimonial-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;margin-top:2rem}
+.testi-card{padding:1.5rem;border:1px solid #1f1f1f;border-radius:1rem;background:var(--black)}
+.testi-stars{color:var(--accent);font-size:0.85rem;margin-bottom:0.75rem;letter-spacing:2px}
+.testi-text{font-size:0.88rem;line-height:1.7;color:#ccc;margin-bottom:1rem;font-style:italic}
+.testi-author{font-size:0.8rem;font-family:'Syne',sans-serif;font-weight:600;color:var(--white)}
+.testi-role{font-size:0.75rem;color:var(--gray)}
+
+.cta-section{text-align:center;padding:6rem 3rem;position:relative}
+.cta-section h2{font-size:clamp(2rem,4vw,3.5rem);font-weight:800;letter-spacing:-0.03em;margin-bottom:1rem;max-width:600px;margin-left:auto;margin-right:auto}
+.cta-section p{color:var(--gray);margin-bottom:2.5rem;font-size:1rem}
+
+footer{border-top:1px solid #1f1f1f;padding:2rem 3rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+footer p{font-size:0.8rem;color:var(--gray)}
+.footer-links{display:flex;gap:1.5rem}
+.footer-links a{font-size:0.8rem;color:var(--gray);text-decoration:none}
+.footer-links a:hover{color:var(--white)}
+.footer-logo{display:flex;align-items:center}
+.footer-logo svg{height:28px;width:auto}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.hero>*{animation:fadeUp 0.6s ease both}
+.hero>*:nth-child(1){animation-delay:0.05s}
+.hero>*:nth-child(2){animation-delay:0.15s}
+.hero>*:nth-child(3){animation-delay:0.25s}
+.hero>*:nth-child(4){animation-delay:0.35s}
+.hero>*:nth-child(5){animation-delay:0.45s}
+</style>
+</head>
+<body>
+
+<!-- WebCore Logo SVG inline (reconstructed from provided image) -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="webcore-logo" viewBox="0 0 220 52">
+    <!-- W shape (white) -->
+    <polygon points="0,4 8,4 18,32 28,12 38,32 48,4 56,4 40,48 28,20 16,48" fill="#ffffff"/>
+    <!-- C shape (orange gradient) -->
+    <defs>
+      <linearGradient id="og" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" style="stop-color:#ff6a00"/>
+        <stop offset="100%" style="stop-color:#c83b00"/>
+      </linearGradient>
+    </defs>
+    <path d="M72,4 A24,24 0 1,0 72,48 L72,40 A16,16 0 1,1 72,12 Z" fill="url(#og)"/>
+    <!-- WEB text -->
+    <text x="100" y="34" font-family="'Syne',sans-serif" font-weight="800" font-size="22" fill="#ffffff" letter-spacing="1">WEB</text>
+    <!-- CORE text -->
+    <text x="152" y="34" font-family="'Syne',sans-serif" font-weight="800" font-size="22" fill="url(#og)" letter-spacing="1">CORE</text>
+  </symbol>
+</svg>
+
+<nav>
+  <div class="nav-logo">
+    <!-- Inline SVG logo rebuilt from brand image -->
+    <svg viewBox="0 0 200 46" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="navOg" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ff6a00"/>
+          <stop offset="100%" stop-color="#c83b00"/>
+        </linearGradient>
+      </defs>
+      <!-- W -->
+      <polygon points="0,2 7,2 15,28 23,10 31,28 39,2 46,2 34,44 23,18 12,44" fill="#ffffff"/>
+      <!-- C arc -->
+      <path d="M54,4 C54,4 74,0 78,10 L72,14 C72,14 66,6 58,8 C50,10 46,18 48,26 C50,34 58,38 66,36 C72,34 74,28 74,28 L80,32 C80,32 74,46 60,44 C46,42 38,30 42,18 C44,10 50,4 54,4 Z" fill="url(#navOg)"/>
+      <!-- WEB -->
+      <text x="88" y="32" font-family="Arial Black,sans-serif" font-weight="900" font-size="20" fill="#ffffff" letter-spacing="0.5">WEB</text>
+      <!-- CORE -->
+      <text x="136" y="32" font-family="Arial Black,sans-serif" font-weight="900" font-size="20" fill="url(#navOg)" letter-spacing="0.5">CORE</text>
+    </svg>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#">Réalisations</a></li>
+    <li><a href="#">Tarifs</a></li>
+    <li><a href="#">Process</a></li>
+    <li><a href="#">Contact</a></li>
+  </ul>
+  <button class="nav-cta">Devis gratuit →</button>
+</nav>
+
+<section class="hero">
+  <div class="hero-deco"></div>
+  <div class="hero-tag">Agence web locale · France</div>
+  <h1>Des sites qui font <span class="highlight">venir</span> vos clients</h1>
+  <p class="hero-sub">Je crée des sites professionnels, rapides et visibles sur Google pour les artisans, restaurants et commerces locaux. Livré en 7 jours.</p>
+  <div class="hero-actions">
+    <button class="btn-primary">Voir les réalisations</button>
+    <button class="btn-ghost">Tarifs →</button>
+  </div>
+  <div class="hero-stats">
+    <div>
+      <div class="stat-num">7<span>j</span></div>
+      <div class="stat-label">Délai de livraison</div>
+    </div>
+    <div>
+      <div class="stat-num">500<span>€</span></div>
+      <div class="stat-label">À partir de</div>
+    </div>
+    <div>
+      <div class="stat-num">100<span>%</span></div>
+      <div class="stat-label">Clients satisfaits</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="section-tag">Ce que je fais</div>
+  <h2 class="section-title">Tout ce dont votre <span class="muted">commerce a besoin</span></h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon" style="background:#1a0a05">🍽️</div>
+      <h3>Restaurants & Bars</h3>
+      <p>Menu en ligne, réservation, photos, horaires et accès Google Maps intégrés dès le départ.</p>
+      <span class="service-price">Dès 600 €</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon" style="background:#050d1a">🔧</div>
+      <h3>Artisans & Plombiers</h3>
+      <p>Formulaire de devis, galerie de réalisations, zone d'intervention et appel direct en un clic.</p>
+      <span class="service-price">Dès 500 €</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon" style="background:#1a0d1a">✂️</div>
+      <h3>Coiffeurs & Beauté</h3>
+      <p>Système de prise de rendez-vous, galerie avant/après, tarifs et présentation de l'équipe.</p>
+      <span class="service-price">Dès 700 €</span>
+    </div>
+    <div class="service-card">
+      <div class="service-icon" style="background:#0a1a0a">🏪</div>
+      <h3>Commerces locaux</h3>
+      <p>Vitrine professionnelle, horaires, catalogue de produits et carte Google intégrée.</p>
+      <span class="service-price">Dès 500 €</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="portfolio">
+  <div class="section-tag">Réalisations</div>
+  <h2 class="section-title">Des sites <span class="muted">qui convertissent</span></h2>
+  <div class="portfolio-grid">
+    <div class="portfolio-card">
+      <div class="portfolio-mockup mock-restaurant">
+        <div class="mock-screen">
+          <div class="mock-img"></div>
+          <div class="mock-bar accent"></div>
+          <div class="mock-bar sm"></div>
+          <div class="mock-bar xs"></div>
+          <div class="mock-bar accent" style="width:45%;margin-top:4px;height:8px;border-radius:4px"></div>
+        </div>
+      </div>
+      <div class="portfolio-info">
+        <div class="portfolio-tag">Restaurant</div>
+        <h3>La Bonne Table — Paris 11e</h3>
+        <p>Site vitrine + menu + réservation en ligne · +40% de réservations</p>
+      </div>
+    </div>
+    <div class="portfolio-card">
+      <div class="portfolio-mockup mock-plumber">
+        <div class="mock-screen">
+          <div class="mock-img" style="background:#0a2340"></div>
+          <div class="mock-bar accent2"></div>
+          <div class="mock-bar sm"></div>
+          <div class="mock-bar accent2" style="width:50%;height:8px;border-radius:4px;margin-top:4px"></div>
+          <div class="mock-bar xs"></div>
+        </div>
+      </div>
+      <div class="portfolio-info">
+        <div class="portfolio-tag" style="color:var(--accent2)">Plomberie</div>
+        <h3>Plomberie Dubois — Lyon</h3>
+        <p>Formulaire devis + zone d'intervention · 3× plus de demandes</p>
+      </div>
+    </div>
+    <div class="portfolio-card">
+      <div class="portfolio-mockup mock-coiffeur">
+        <div class="mock-screen">
+          <div class="mock-img" style="background:#2d0a3d"></div>
+          <div class="mock-bar" style="background:#9b1ae8;width:65%"></div>
+          <div class="mock-bar sm"></div>
+          <div class="mock-bar" style="background:#9b1ae8;width:50%;height:8px;border-radius:4px;margin-top:4px"></div>
+          <div class="mock-bar xs"></div>
+        </div>
+      </div>
+      <div class="portfolio-info">
+        <div class="portfolio-tag" style="color:#9b1ae8">Coiffure</div>
+        <h3>Studio Élise — Bordeaux</h3>
+        <p>Prise de RDV en ligne + galerie · Agenda rempli 2 semaines à l'avance</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="pricing">
+  <div class="section-tag">Tarifs</div>
+  <h2 class="section-title">Simple, <span class="muted">transparent, sans surprise</span></h2>
+  <div class="pricing-grid">
+    <div class="pricing-card">
+      <div class="pricing-name">Essentiel</div>
+      <div class="pricing-price"><sup>€</sup>500<sub> une fois</sub></div>
+      <p class="pricing-desc">Parfait pour démarrer et être visible sur Google dès maintenant.</p>
+      <ul class="pricing-features">
+        <li>Site 3-5 pages</li>
+        <li>Adapté mobile</li>
+        <li>Référencement Google</li>
+        <li>Formulaire de contact</li>
+        <li>Livraison en 5 jours</li>
+      </ul>
+    </div>
+    <div class="pricing-card featured">
+      <div class="pricing-badge">Le plus populaire</div>
+      <div class="pricing-name">Pro</div>
+      <div class="pricing-price"><sup>€</sup>800<sub> une fois</sub></div>
+      <p class="pricing-desc">Pour les artisans et restaurants qui veulent générer des leads automatiquement.</p>
+      <ul class="pricing-features">
+        <li>Tout l'Essentiel</li>
+        <li>Formulaire de devis / réservation</li>
+        <li>Galerie photos optimisée</li>
+        <li>Fiche Google Business</li>
+        <li>Livraison en 7 jours</li>
+      </ul>
+    </div>
+    <div class="pricing-card">
+      <div class="pricing-name">Maintenance</div>
+      <div class="pricing-price"><sup>€</sup>80<sub>/mois</sub></div>
+      <p class="pricing-desc">Votre site toujours à jour, hébergé, sécurisé. Zéro souci technique.</p>
+      <ul class="pricing-features">
+        <li>Hébergement inclus</li>
+        <li>Mises à jour illimitées</li>
+        <li>Sauvegardes auto</li>
+        <li>Support prioritaire</li>
+        <li>Rapport mensuel</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="process">
+  <div class="section-tag">Comment ça marche</div>
+  <h2 class="section-title">4 étapes, <span class="muted">7 jours chrono</span></h2>
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="step-num">01</div>
+      <h3>Appel découverte</h3>
+      <p>30 minutes pour comprendre votre activité, vos besoins et vos objectifs. Gratuit et sans engagement.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">02</div>
+      <h3>Maquette</h3>
+      <p>Je vous montre un aperçu de votre futur site sous 48h. Vous validez avant qu'on commence.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">03</div>
+      <h3>Développement</h3>
+      <p>Je construis votre site en 3-5 jours. Vous êtes informé à chaque étape.</p>
+    </div>
+    <div class="process-step">
+      <div class="step-num">04</div>
+      <h3>Mise en ligne</h3>
+      <p>Votre site est en ligne, référencé et vous êtes formé pour le gérer. Accompagnement inclus.</p>
+    </div>
+  </div>
+</section>
+
+<div class="testimonial-band">
+  <div class="section-tag" style="margin:0 0 0.5rem">Avis clients</div>
+  <h2 class="section-title" style="font-size:1.6rem">Ils nous font confiance</h2>
+  <div class="testimonial-grid">
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Livré en 6 jours exactement comme promis. Mon site est magnifique et j'ai eu mes 3 premiers appels dans la semaine."</p>
+      <div class="testi-author">Marc Dubois</div>
+      <div class="testi-role">Plombier · Lyon</div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Je n'y connaissais rien au web. Tout a été expliqué simplement. Maintenant mes clients réservent directement en ligne."</p>
+      <div class="testi-author">Sophie Lefebvre</div>
+      <div class="testi-role">Restauratrice · Paris</div>
+    </div>
+    <div class="testi-card">
+      <div class="testi-stars">★★★★★</div>
+      <p class="testi-text">"Rapport qualité/prix imbattable. Mon ancien site était honteux, maintenant j'ose le montrer à mes clients."</p>
+      <div class="testi-author">Élise Martin</div>
+      <div class="testi-role">Coiffeuse · Bordeaux</div>
+    </div>
+  </div>
+</div>
+
+<section class="cta-section">
+  <h2>Prêt à avoir un site dont vous êtes fier ?</h2>
+  <p>Devis gratuit · Réponse sous 24h · Sans engagement</p>
+  <button class="btn-primary" style="font-size:1rem;padding:1rem 2.5rem">Obtenir mon devis gratuit →</button>
+</section>
+
+<footer>
+  <div class="footer-logo">
+    <svg viewBox="0 0 200 46" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="ftOg" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#ff6a00"/>
+          <stop offset="100%" stop-color="#c83b00"/>
+        </linearGradient>
+      </defs>
+      <polygon points="0,2 7,2 15,28 23,10 31,28 39,2 46,2 34,44 23,18 12,44" fill="#ffffff"/>
+      <path d="M54,4 C54,4 74,0 78,10 L72,14 C72,14 66,6 58,8 C50,10 46,18 48,26 C50,34 58,38 66,36 C72,34 74,28 74,28 L80,32 C80,32 74,46 60,44 C46,42 38,30 42,18 C44,10 50,4 54,4 Z" fill="url(#ftOg)"/>
+      <text x="88" y="32" font-family="Arial Black,sans-serif" font-weight="900" font-size="20" fill="#ffffff" letter-spacing="0.5">WEB</text>
+      <text x="136" y="32" font-family="Arial Black,sans-serif" font-weight="900" font-size="20" fill="url(#ftOg)" letter-spacing="0.5">CORE</text>
+    </svg>
+  </div>
+  <p>© 2026 WebCore · Agence web pour commerces locaux</p>
+  <div class="footer-links">
+    <a href="#">Mentions légales</a>
+    <a href="#">Contact</a>
+  </div>
+</footer>
+
+</body>
+</html>
